@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Konfirmasi Admin</title>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
+    <h2 id="status">MEMPROSES KONFIRMASI...</h2>
+    <p id="detail">Sabar ya Lek...</p>
+
+    <script>
+        // Pakai data Firebase kamu yang sama dengan di script.js
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOU2RNedLbO5QpKm9gEHF7KQC9XFACMdc",
+            authDomain: "xzyo-s.firebaseapp.com",
+            databaseURL: "https://xzyo-s-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "xzyo-s",
+            storageBucket: "xzyo-s.firebasestorage.app",
+            messagingSenderId: "949339875672",
+            appId: "1:949339875672:web:b5d751452bf5875a445d2d"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const tid = urlParams.get('tid');
+
+        if (tid) {
+            database.ref('orders/' + tid).update({
+                status: 's'
+            })
+            .then(() => {
+                document.getElementById('status').innerText = "BERHASIL DIKONFIRMASI! ✅";
+                document.getElementById('detail').innerText = "ID Pesanan: " + tid;
+            })
+            .catch((error) => {
+                document.getElementById('status').innerText = "GAGAL! ❌";
+                document.getElementById('detail').innerText = error.message;
+            });
+        } else {
+            document.getElementById('status').innerText = "ID TIDAK ADA! ❓";
+        }
+    </script>
+</body>
+</html>
